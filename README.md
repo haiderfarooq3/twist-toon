@@ -11,7 +11,7 @@ fact-checked scripts), voices it, stages it shot by shot in `story.js`, checks e
 Everything is free and runs locally. No AI image tools: every character, set and prop is an original design drawn with
 the Canvas 2D API.
 
-Demo: (link added after upload)
+Demo: https://youtube.com/shorts/QSmf-yjxYe8 (how the teddy bear got its name, public Dec 12, 2026)
 
 ![frames from the demo](docs/demo-frames.jpg)
 

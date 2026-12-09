@@ -1,0 +1,1 @@
+{ "title": "starter", "formats": ["9:16", "16:9"], "fps": 30, "preset": "twist", "music": { "mood": "twist", "seed": "starter" }, "musicDb": -15, "sfxDb": -4 }

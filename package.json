@@ -1,0 +1,1 @@
+{ "name": "twist-toon", "private": true, "description": "twist-toon: bold cartoon true-story videos with a twist, drawn in code", "type": "module", "license": "MIT", "dependencies": { "playwright": "1.58.0" } }

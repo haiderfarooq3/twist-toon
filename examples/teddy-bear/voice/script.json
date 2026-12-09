@@ -1,0 +1,91 @@
+{
+ "lead": 0.3,
+ "tail": 1.1,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "It's 1902. You sell candy in Brooklyn. At night, you make stuffed toys.",
+   "say": "It's nineteen oh two. You sell candy in Brooklyn. At night, you make stuffed toys.",
+   "after": 0.3,
+   "file": "hook.wav"
+  },
+  {
+   "id": "hunt",
+   "text": "That November, the President goes bear hunting in Mississippi.",
+   "after": 0.2,
+   "file": "hunt.wav"
+  },
+  {
+   "id": "days",
+   "text": "For days, he doesn't find a single bear.",
+   "after": 0.25,
+   "file": "days.wav"
+  },
+  {
+   "id": "tied",
+   "text": "So his guides tie an old black bear to a tree for him.",
+   "after": 0.25,
+   "file": "tied.wav"
+  },
+  {
+   "id": "refuse",
+   "text": "He refuses to shoot it. He says it's not sporting.",
+   "after": 0.3,
+   "file": "refuse.wav"
+  },
+  {
+   "id": "cartoon",
+   "text": "A cartoonist at the Washington Post draws the moment.",
+   "after": 0.2,
+   "file": "cartoon.wav"
+  },
+  {
+   "id": "leaves",
+   "text": "The cartoon leaves one thing out. The bear is put down anyway.",
+   "after": 0.35,
+   "file": "leaves.wav"
+  },
+  {
+   "id": "see",
+   "text": "You see the cartoon. Your wife Rose sews a little bear.",
+   "after": 0.25,
+   "file": "see.wav"
+  },
+  {
+   "id": "window",
+   "text": "You put it in your shop window with a sign: Teddy's bear.",
+   "after": 0.3,
+   "file": "window.wav"
+  },
+  {
+   "id": "letter",
+   "text": "You write to the President and ask to use his name.",
+   "after": 0.2,
+   "file": "letter.wav"
+  },
+  {
+   "id": "yes",
+   "text": "Your family says he wrote back yes.",
+   "after": 0.25,
+   "file": "yes.wav"
+  },
+  {
+   "id": "sell",
+   "text": "The bears sell so fast, you start a toy company.",
+   "after": 0.25,
+   "file": "sell.wav"
+  },
+  {
+   "id": "pair",
+   "text": "To the President, it was one bear he wouldn't shoot.",
+   "after": 0.2,
+   "file": "pair.wav"
+  },
+  {
+   "id": "today",
+   "text": "To the world, it's the teddy bear.",
+   "after": 0.2,
+   "file": "today.wav"
+  }
+ ]
+}

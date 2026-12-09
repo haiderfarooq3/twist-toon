@@ -1,0 +1,1 @@
+{ "lead": 0.25, "tail": 1.1, "lines": [ { "id": "place", "text": "In 1900, a baker in a small town had a problem.", "say": "In nineteen hundred, a baker in a small town had a problem.", "after": 0.25 }, { "id": "idea", "text": "Then he had an idea.", "after": 0.25 }, { "id": "today", "text": "Today, you use it every morning." } ] }

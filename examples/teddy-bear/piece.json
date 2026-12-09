@@ -1,0 +1,1 @@
+{ "formats": ["9:16", "16:9"], "fps": 30, "preset": "twist", "music": { "mood": "twist", "seed": "teddy", "key": 45, "bpm": 92, "dropAt": 43.1 }, "musicDb": -15, "sfxDb": -4 }

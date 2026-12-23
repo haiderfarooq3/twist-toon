@@ -39,11 +39,13 @@ git clone <this repo> ~/.claude/skills/twist-toon
 cd ~/.claude/skills/twist-toon
 npm install
 npx playwright install chromium
+node bin/twist-toon.mjs voice --setup
 ```
 
 You also need:
 
-- Python 3 with `kokoro-onnx` and `soundfile` (`pip install kokoro-onnx soundfile`), plus the Kokoro model files
+- Python 3.9 or newer for the narrator: the last line above installs Phonon once (free, about 100 MB with its model).
+- Optional, for the older Kokoro voices and lines that aren't in English: `pip install kokoro-onnx soundfile`, plus the model files
   `kokoro-v1.0.onnx` and `voices-v1.0.bin` (from the kokoro-onnx releases) in `~/.cache/kokoro/models` and
   `~/.cache/kokoro/voices`. Set `KOKORO_PY` if your default `python` doesn't have them.
 - whisper.cpp: `whisper-cli` on PATH (or in `~/.cache/whisper/`) and the `ggml-base.en.bin` model in `~/.cache/whisper/`.
@@ -59,7 +61,7 @@ Ask Claude Code for one ("make a twist-toon Short about how the teddy bear got i
 TT="node ~/.claude/skills/twist-toon/bin/twist-toon.mjs"
 $TT new pieces/my-story                      # or --from teddy-bear for the full example
 # edit pieces/my-story/voice/script.json
-$TT voice pieces/my-story                    # Kokoro voice + whisper word timing
+$TT voice pieces/my-story                    # Phonon voice + whisper word timing
 # write pieces/my-story/story.js (see SKILL.md and examples/teddy-bear/story.js)
 $TT still pieces/my-story shots sheet.png --scale 0.2 --cols 8
 $TT check pieces/my-story                    # and --format 16:9
@@ -71,7 +73,19 @@ $TT export pieces/my-story out-16x9.mp4 --format 16:9
 
 Tested on Windows 11; macOS and Linux untested.
 
+## The voice
+
+The narrator is [Phonon](https://huggingface.co/gradium/phonon-31m-en), a small open voice model that runs on your own CPU. It reads English only. The model and its voices are Apache 2.0, so you can use them in paid work too.
+
+- `Miles` (the default here): drops low and comes back up. For stories, twists, how things work
+- `Preston`: low, steady, clear. For facts, numbers, news, documentary
+- `Juniper`: a warm woman's voice. For gentle and personal stories
+- `Sterling`: a showman. For old newsreels, ads
+- `Micah`: bright and quick. For light, funny videos
+
+Pick one with `--voice Preston`, or put `"voice": "Preston"` at the top of `voice/script.json`. The older Kokoro voices still work: name one (`--voice am_michael`) or add `--engine kokoro`. A script that already names a Kokoro voice keeps it. A line that isn't in English goes to Kokoro too, which reads it with English sounds.
+
 ## License
 
-MIT, see `LICENSE`. Third-party notices (Playwright, Kokoro, whisper.cpp, ffmpeg and the bundled OFL font) are in
+MIT, see `LICENSE`. Third-party notices (Playwright, Phonon, Kokoro, whisper.cpp, ffmpeg and the bundled OFL font) are in
 `NOTICE.md`.

@@ -1,6 +1,6 @@
 ---
 name: "twist-toon"
-description: "Make a narrated true-story Short in a bold graphic cartoon look: punchy present-tense storytelling with a twist ending that ties the story to something famous today. Strong-silhouette cartoon people (square or long jaws, big noses, heavy brows, moustaches, hats, cel shading with a warm rim light and thick ink lines), flat painted sets (city street and shop front, shop interior, night workroom, forest with a willow, campfire, newspaper office, kid's bedroom, stately office), a new picture every 2-3 s, dramatic warm/cool grades with a halftone in the shadows, 2-3 word yellow captions with a black outline, a 'PLACE, YEAR' card, a synthesized tension score with drum hits, a riser and a reveal hit. Free and local: Canvas 2D in headless Chromium, Kokoro voice, whisper.cpp word timing, ffmpeg. 9:16 and 16:9 from the same piece. Use when the user asks for a twist-ending history Short, an 'it's 1902, you sell candy...' second-person true story, an illustrated or cartoon history Short, or this bold cartoon style. Pairs with the story-copy skill for writing and fact-checking the script."
+description: "Make a narrated true-story Short in a bold graphic cartoon look: punchy present-tense storytelling with a twist ending that ties the story to something famous today. Strong-silhouette cartoon people (square or long jaws, big noses, heavy brows, moustaches, hats, cel shading with a warm rim light and thick ink lines), flat painted sets (city street and shop front, shop interior, night workroom, forest with a willow, campfire, newspaper office, kid's bedroom, stately office), a new picture every 2-3 s, dramatic warm/cool grades with a halftone in the shadows, 2-3 word yellow captions with a black outline, a 'PLACE, YEAR' card, a synthesized tension score with drum hits, a riser and a reveal hit. Free and local: Canvas 2D in headless Chromium, Phonon or Kokoro voice, whisper.cpp word timing, ffmpeg. 9:16 and 16:9 from the same piece. Use when the user asks for a twist-ending history Short, an 'it's 1902, you sell candy...' second-person true story, an illustrated or cartoon history Short, or this bold cartoon style. Pairs with the story-copy skill for writing and fact-checking the script."
 argument-hint: "[story or topic] [9:16 | 16:9]"
 ---
 
@@ -18,10 +18,11 @@ Pieces live in the user's project, e.g. `<project>/pieces/<name>/`. `examples/te
 its `story.js` before writing a new one.
 
 ## 0. Setup check
-`$TT doctor` checks Node, ffmpeg, Playwright + Chromium, whisper-cli + model and Kokoro (Python + model files) and prints
-the fix for anything missing. On Windows set `KOKORO_PY` to a Python that has `kokoro-onnx` and `soundfile` if `python`
-on PATH doesn't (PowerShell: `$env:KOKORO_PY = 'C:/path/to/python.exe'`). Kokoro model files are looked up in
-`~/.cache/kokoro` (a second local cache folder is also checked); `KOKORO_DIR` overrides.
+`$TT doctor` checks Node, ffmpeg, Playwright + Chromium, whisper-cli + model and the narrator, and prints the fix for
+anything missing. No Phonon yet? `$TT voice --setup` installs it once (free, Python 3.9 or newer). The older Kokoro voices are
+optional: set `KOKORO_PY` to a Python that has `kokoro-onnx` and `soundfile` if `python` on PATH doesn't (PowerShell:
+`$env:KOKORO_PY = 'C:/path/to/python.exe'`). Kokoro model files are looked up in `~/.cache/kokoro` (a second local cache
+folder is also checked); `KOKORO_DIR` overrides.
 
 ## 1. Script (facts first)
 Write and fact-check the script with the story-copy skill when it is installed. The shape that works:
@@ -31,15 +32,18 @@ Write and fact-check the script with the story-copy skill when it is installed. 
   it. Never invent quotes or feelings.
 - The last two lines are the pair: "To X, it was ... / To the world, it's the teddy bear." The reveal is the last word.
 - Keep the sources next to the piece (`sources.md`) and in the video description.
-- Digits in `text` (captions), the spoken form in `say` when Kokoro would misread them:
+- Digits in `text` (captions), the spoken form in `say` when the narrator would misread them:
   `{ "id": "hook", "text": "It's 1902. ...", "say": "It's nineteen oh two. ..." }`.
 - `voice/script.json`: `{ "lead": 0.3, "tail": 1.1, "lines": [{ "id": "hook", "text": "...", "after": 0.3 }] }`. A line id
   can't be `voice`.
 
 ## 2. Voice + timing
 `$TT new <project>/pieces/<name>` copies the starter (`--from teddy-bear` copies the example). Edit the script, then
-`$TT voice <piece> [--voice am_michael] [--speed 1.15] [--only id1,id2]`: one Kokoro take per line, joined, then every word
+`$TT voice <piece> [--voice Miles] [--speed 1.15] [--only id1,id2]`: one take per line, joined, then every word
 timed with whisper.cpp. Read the `align: N/M words heard` line (aim for 90%+); re-voice or reword misheard lines.
+- **The narrator** is Phonon, a small voice model that runs on the CPU and reads English only. The default here is `Miles` at speed 1.15: he drops low and comes back up, which suits a twist. Others: `Preston` (low, steady, clear: facts, numbers, news, documentary), `Juniper` (a warm woman's voice: gentle and personal stories), `Sterling` (a showman: old newsreels, ads), `Micah` (bright and quick: light, funny videos). Pick one with `--voice`, or put `"voice": "Juniper"` at the top of script.json; a line can have its own `"voice"` and `"speed"`.
+- **One line again:** `--only id1` keeps the voice of the lines around it, and `--seed 2` gives another reading. Put `"seed": 2` on that line in script.json to keep that reading when the whole script is read again.
+- **Kokoro** still reads when a script or `--voice` names a Kokoro voice (`am_michael`, `af_heart`, `bm_george` ...), with `--engine kokoro`, when a line isn't in English (Kokoro then reads it with English sounds), and when Phonon isn't installed.
 
 ## 3. Scenes (`story.js`)
 ```js

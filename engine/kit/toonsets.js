@@ -31,8 +31,9 @@ SETS.street = (S, o = {}) => {
   const sx = o.shopX ?? 0, R = RNG('street', o.seed ?? 1);
   sky(S, core.LOOKS[o.look || 'dusk'].tw.sky);
   if (o.sun !== false) glow(S, sx + 260, -330, 260, '#ffb070', 0.35, 0.25);
-  // far skyline (bridge towers, roofs)
-  S.layer(0.45, (c) => { c.fillStyle = hazeC('#5a4a7a', 0.45); for (let i = -12; i < 12; i++) { const w = 90 + R.r(0, 60), h = 260 + R.r(0, 220); c.fillRect(i * 120 + R.r(-20, 20), -h, w, h + 400); } c.fillStyle = hazeC('#4a3e6a', 0.35); c.fillRect(-BIG, -40, BIG * 2, 600); });
+  // far skyline (bridge towers, roofs). Random numbers are taken here, once: a layer is painted again when the camera moves
+  const roofs = Array.from({ length: 24 }, () => ({ w: 90 + R.r(0, 60), h: 260 + R.r(0, 220), dx: R.r(-20, 20) }));
+  S.layer(0.45, (c) => { c.fillStyle = hazeC('#5a4a7a', 0.45); roofs.forEach(({ w, h, dx }, i) => c.fillRect((i - 12) * 120 + dx, -h, w, h + 400)); c.fillStyle = hazeC('#4a3e6a', 0.35); c.fillRect(-BIG, -40, BIG * 2, 600); });
   // brownstones row
   S.layer(0.8, (c) => {
     const cols = ['#8a4a3a', '#7a4234', '#94563e', '#6e3e32'];
@@ -120,8 +121,9 @@ SETS.forest = (S, o = {}) => {
   S.look(o.look || 'forest');
   const L = core.LOOKS[o.look || 'forest'], R = RNG('forest', o.seed ?? 1);
   sky(S, L.tw.sky);
-  S.layer(0.35, (c) => { for (let i = -16; i < 16; i++) { c.save(); c.translate(i * 110 + R.r(-30, 30), 0); PROPS.tree(c, { size: 420 + R.r(0, 160), color: hazeC('#5a7a52', 0.55), bark: hazeC('#4a4a3c', 0.55), seed: i }); c.restore(); } c.fillStyle = hazeC('#6a7a4a', 0.5); c.fillRect(-BIG, -20, BIG * 2, 600); });
-  S.layer(0.65, (c) => { for (let i = -10; i < 10; i++) { const x = i * 170 + R.r(-40, 40); if (o.willowX != null && Math.abs(x - o.willowX) < 160) continue; c.save(); c.translate(x, 0); PROPS.tree(c, { size: 520 + R.r(0, 120), color: hazeC('#3f6430', 0.25), bark: hazeC('#3a2e24', 0.25), seed: 40 + i }); c.restore(); } c.fillStyle = hazeC('#5a6e36', 0.2); c.fillRect(-BIG, -10, BIG * 2, 600); });
+  const far = Array.from({ length: 32 }, () => ({ dx: R.r(-30, 30), size: 420 + R.r(0, 160) })), near = Array.from({ length: 20 }, (_, i) => ({ x: (i - 10) * 170 + R.r(-40, 40), size: 520 + R.r(0, 120) }));   // once, like the roofs of the street
+  S.layer(0.35, (c) => { far.forEach(({ dx, size }, i) => { c.save(); c.translate((i - 16) * 110 + dx, 0); PROPS.tree(c, { size, color: hazeC('#5a7a52', 0.55), bark: hazeC('#4a4a3c', 0.55), seed: i - 16 }); c.restore(); }); c.fillStyle = hazeC('#6a7a4a', 0.5); c.fillRect(-BIG, -20, BIG * 2, 600); });
+  S.layer(0.65, (c) => { near.forEach(({ x, size }, i) => { if (o.willowX != null && Math.abs(x - o.willowX) < 160) return; c.save(); c.translate(x, 0); PROPS.tree(c, { size, color: hazeC('#3f6430', 0.25), bark: hazeC('#3a2e24', 0.25), seed: 30 + i }); c.restore(); }); c.fillStyle = hazeC('#5a6e36', 0.2); c.fillRect(-BIG, -10, BIG * 2, 600); });
   if (o.shafts !== false) S.layer(0.7, (c, t) => { c.save(); c.globalCompositeOperation = 'screen'; for (let i = 0; i < 5; i++) { const x = -400 + i * 230 + Math.sin(t * 0.3 + i) * 6; const g = c.createLinearGradient(x, -600, x - 240, 0); g.addColorStop(0, 'rgba(255,226,150,0.22)'); g.addColorStop(1, 'rgba(255,226,150,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(x, -700); c.lineTo(x + 70, -700); c.lineTo(x - 180, 0); c.lineTo(x - 290, 0); c.fill(); } c.restore(); }, { post: true });
   let willow = null; if (o.willowX != null) willow = S.prop('willow', { x: o.willowX, y: o.willowY ?? -6, size: o.willowSize ?? 420, depth: 0.96 });
   S.layer(0.99, (c) => { flat(c, -BIG, -6, BIG * 2, 600, '#6a7a3a'); const RR = RNG('grass', 1); for (let i = 0; i < 260; i++) { const x = RR.r(-1600, 1600), y = RR.r(-2, 120), h = RR.r(8, 18); c.fillStyle = RR.f() < 0.5 ? '#4a5e2a' : '#8a9a48'; c.beginPath(); c.moveTo(x - 2, y); c.lineTo(x + RR.r(-3, 3), y - h); c.lineTo(x + 2, y); c.fill(); } });
@@ -132,7 +134,8 @@ SETS.camp = (S, o = {}) => {
   S.look(o.look || 'dusk');
   const fx = o.fireX ?? 0, R = RNG('camp', 1);
   sky(S, ['#1e2448', '#5a3e6a', '#c8685a', '#f0a060']);
-  S.layer(0.5, (c) => { for (let i = -14; i < 14; i++) { c.save(); c.translate(i * 120 + R.r(-30, 30), 0); PROPS.tree(c, { size: 460 + R.r(0, 140), color: '#2a2e3a', bark: '#1e1e26', seed: i + 80 }); c.restore(); } c.fillStyle = '#2a2a30'; c.fillRect(-BIG, -10, BIG * 2, 600); });
+  const trees = Array.from({ length: 28 }, () => ({ dx: R.r(-30, 30), size: 460 + R.r(0, 140) }));   // once, like the roofs of the street
+  S.layer(0.5, (c) => { trees.forEach(({ dx, size }, i) => { c.save(); c.translate((i - 14) * 120 + dx, 0); PROPS.tree(c, { size, color: '#2a2e3a', bark: '#1e1e26', seed: i + 66 }); c.restore(); }); c.fillStyle = '#2a2a30'; c.fillRect(-BIG, -10, BIG * 2, 600); });
   S.layer(0.99, (c) => { flat(c, -BIG, -4, BIG * 2, 600, '#4a4232'); });
   const fire = S.prop('campfire', { x: fx, y: 30, size: 64, depth: 1.003 });
   S.prop('crate', { x: fx - 120, y: 26, w: 60, h: 34, depth: 0.995, color: '#5a4030' });
